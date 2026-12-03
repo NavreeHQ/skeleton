@@ -5,6 +5,9 @@
 
 use navree::config::ConfigSources;
 
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 fn main() -> Result<(), navree::kernel::BoxError> {
     // The files under `config/`, then `.env`, then `APP_*` environment variables.
     skeleton::app(ConfigSources::defaults()).run()
